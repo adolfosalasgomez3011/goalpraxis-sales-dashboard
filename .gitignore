@@ -1,0 +1,11 @@
+.streamlit/secrets.toml
+Keys/
+*.json
+__pycache__/
+*.py[cod]
+.env
+*.db
+*.sqlite
+data/*.db
+firebase-credentials.json
+.DS_Store
