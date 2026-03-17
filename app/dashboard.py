@@ -494,19 +494,20 @@ if page == "home":
 
         if not week_plan.empty:
             st.subheader(f"📋 {T('visits_plan')} — {week_str}")
-            for _, row in week_plan.iterrows():
-                done = False
-                if not v_week.empty and "Company" in v_week.columns:
-                    done = not v_week[
-                        v_week["Company"].str.lower() == str(row.get("Company", "")).lower()
-                    ].empty
-                icon = "✅" if done else "⏳"
-                st.markdown(
-                    f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
-                    f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
-                    f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
-                    unsafe_allow_html=True,
-                )
+            with st.container(height=220):
+                for _, row in week_plan.iterrows():
+                    done = False
+                    if not v_week.empty and "Company" in v_week.columns:
+                        done = not v_week[
+                            v_week["Company"].str.lower() == str(row.get("Company", "")).lower()
+                        ].empty
+                    icon = "✅" if done else "⏳"
+                    st.markdown(
+                        f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
+                        f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
+                        f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
+                        unsafe_allow_html=True,
+                    )
         else:
             st.info(f"No plan found for {week_str}. Upload the Excel plan in the Records tab.")
 
@@ -530,18 +531,19 @@ if page == "home":
                 _pm = _pm[_pm["Sales_Rep"] == rep_arg]
             if not _pm.empty:
                 st.subheader(f"📋 {T('visits_plan')} — {today.strftime('%B %Y')}")
-                for wk in sorted(_pm["Week"].unique()):
-                    st.markdown(f"**{wk}**")
-                    for _, row in _pm[_pm["Week"] == wk].iterrows():
-                        done = not v_month.empty and "Company" in v_month.columns and not v_month[
-                            v_month["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
-                        icon = "✅" if done else "⏳"
-                        st.markdown(
-                            f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
-                            f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
-                            f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
-                            unsafe_allow_html=True,
-                        )
+                with st.container(height=220):
+                    for wk in sorted(_pm["Week"].unique()):
+                        st.markdown(f"**{wk}**")
+                        for _, row in _pm[_pm["Week"] == wk].iterrows():
+                            done = not v_month.empty and "Company" in v_month.columns and not v_month[
+                                v_month["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
+                            icon = "✅" if done else "⏳"
+                            st.markdown(
+                                f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
+                                f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
+                                f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
+                                unsafe_allow_html=True,
+                            )
 
     with tab_q:
         qt = MONTHLY_TARGETS["visits"] * 3 * mult
@@ -564,18 +566,19 @@ if page == "home":
             if not _pq.empty:
                 q_num = (today.month - 1) // 3 + 1
                 st.subheader(f"📋 {T('visits_plan')} — Q{q_num} {today.year}")
-                for wk in sorted(_pq["Week"].unique()):
-                    st.markdown(f"**{wk}**")
-                    for _, row in _pq[_pq["Week"] == wk].iterrows():
-                        done = not v_q.empty and "Company" in v_q.columns and not v_q[
-                            v_q["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
-                        icon = "✅" if done else "⏳"
-                        st.markdown(
-                            f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
-                            f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
-                            f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
-                            unsafe_allow_html=True,
-                        )
+                with st.container(height=220):
+                    for wk in sorted(_pq["Week"].unique()):
+                        st.markdown(f"**{wk}**")
+                        for _, row in _pq[_pq["Week"] == wk].iterrows():
+                            done = not v_q.empty and "Company" in v_q.columns and not v_q[
+                                v_q["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
+                            icon = "✅" if done else "⏳"
+                            st.markdown(
+                                f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
+                                f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
+                                f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
+                                unsafe_allow_html=True,
+                            )
 
     with tab_y:
         yt = MONTHLY_TARGETS["visits"] * 12 * mult
@@ -594,18 +597,19 @@ if page == "home":
                 _py = _py[_py["Sales_Rep"] == rep_arg]
             if not _py.empty:
                 st.subheader(f"📋 {T('visits_plan')} — {today.year}")
-                for wk in sorted(_py["Week"].unique()):
-                    st.markdown(f"**{wk}**")
-                    for _, row in _py[_py["Week"] == wk].iterrows():
-                        done = not v_year.empty and "Company" in v_year.columns and not v_year[
-                            v_year["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
-                        icon = "✅" if done else "⏳"
-                        st.markdown(
-                            f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
-                            f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
-                            f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
-                            unsafe_allow_html=True,
-                        )
+                with st.container(height=220):
+                    for wk in sorted(_py["Week"].unique()):
+                        st.markdown(f"**{wk}**")
+                        for _, row in _py[_py["Week"] == wk].iterrows():
+                            done = not v_year.empty and "Company" in v_year.columns and not v_year[
+                                v_year["Company"].str.lower() == str(row.get("Company", "")).lower()].empty
+                            icon = "✅" if done else "⏳"
+                            st.markdown(
+                                f"{icon} **{row.get('Company', '')}** — {row.get('Contact_Person', '')} &nbsp;&nbsp;"
+                                f"📦 {row.get('Product', '')} &nbsp;&nbsp;"
+                                f'<span class="rep-pill">{row.get("Sales_Rep", "")}</span>',
+                                unsafe_allow_html=True,
+                            )
 
     # ── Quick action buttons ────────────────────────────────────────────────────
     st.markdown("---")
